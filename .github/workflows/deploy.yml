@@ -1,0 +1,69 @@
+name: Deploy Van An Khang website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Extract website package
+        shell: bash
+        run: |
+          set -e
+          mkdir -p extracted _site
+          unzip -o van-an-khang-vercel.zip -d extracted
+          rm -rf extracted/__MACOSX
+          if [ -f extracted/index.html ]; then
+            SRC=extracted
+          else
+            INDEX=$(find extracted -maxdepth 3 -name index.html | head -n 1)
+            if [ -z "$INDEX" ]; then
+              echo "No index.html found in package:"
+              find extracted -maxdepth 3 | head -n 100
+              exit 1
+            fi
+            SRC=$(dirname "$INDEX")
+          fi
+          echo "Site source: $SRC"
+          find "$SRC" -maxdepth 2 | head -n 100
+          cp -a "$SRC"/. _site/
+          cp -a "$SRC"/. ./
+          rm -rf extracted
+          printf "_site/\n" >> .git/info/exclude
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No extracted changes to commit"
+          else
+            git commit -m "Extract Van An Khang website [skip ci]"
+            git push
+          fi
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
