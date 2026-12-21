@@ -164,4 +164,3 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 .card .go{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
 .crumb a{display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:860px){nav a{min-height:44px;display:inline-flex;align-items:center}.hctl{gap:8px;flex-wrap:nowrap}}
-@media(max-width:860px){header{background:rgba(255,255,255,.97)}section[style*="padding-top:130px"]{padding-top:176px!important}section,.contact{scroll-margin-top:150px}}
