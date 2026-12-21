@@ -42,8 +42,17 @@ jobs:
             SRC=$(dirname "$INDEX")
           fi
           echo "Site source: $SRC"
-          find "$SRC" -maxdepth 2 | head -n 100
           cp -a "$SRC"/. _site/
+          python3 <<'PY'
+          import pathlib, re
+          for p in pathlib.Path("_site").rglob("*"):
+              if p.is_file() and p.suffix.lower() in {".html", ".css", ".js"}:
+                  t = p.read_text(encoding="utf-8", errors="ignore")
+                  t = re.sub(r'(["\'(=])/([A-Za-z0-9])', r'\1/van-an-khang/\2', t)
+                  t = re.sub(r'(["\'])/(["\'])', r'\1/van-an-khang/\2', t)
+                  t = re.sub(r', /([A-Za-z0-9])', r', /van-an-khang/\1', t)
+                  p.write_text(t, encoding="utf-8")
+          PY
           cp -a "$SRC"/. ./
           rm -rf extracted
           printf "_site/\n" >> .git/info/exclude
@@ -58,8 +67,6 @@ jobs:
           fi
       - name: Configure Pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
