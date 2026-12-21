@@ -30,7 +30,7 @@ def head(title, desc, path, img="vak-01-1.webp", schema="", ogtype="website"):
 <link rel="stylesheet" href="/assets/css/style.css">{schema}</head><body>"""
 HEADER = f"""<header><div class="wrap hbar">
 <a class="logo" href="/"><b>VẠN AN KHANG</b><span>QUÁCH · TIỂU · BÁT TRÀNG</span></a>
-<nav><a href="/#loai">Bốn Loại Gốm</a><a href="/bo-suu-tap/">Bộ Sưu Tập</a><a href="/#sosanh">So Sánh</a><a href="/lien-he/">Liên Hệ</a></nav>
+<nav><a href="/van-an-khang/#loai">Bốn Loại Gốm</a><a href="/bo-suu-tap/">Bộ Sưu Tập</a><a href="/van-an-khang/#sosanh">So Sánh</a><a href="/lien-he/">Liên Hệ</a></nav>
 <a class="hcall" data-track="click_call" href="tel:{PHONE}">Gọi {PHONE}</a></div></header>"""
 FOOT = f"""<div class="contact" id="lienhe"><div class="wrap"><div class="cgrid">
 <div class="reveal"><p class="eyebrow">Liên Hệ</p><h2>Trao đổi với<br><em>Vạn An Khang</em></h2>
