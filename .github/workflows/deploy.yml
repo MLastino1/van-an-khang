@@ -48,23 +48,13 @@ jobs:
           for p in pathlib.Path("_site").rglob("*"):
               if p.is_file() and p.suffix.lower() in {".html", ".css", ".js"}:
                   t = p.read_text(encoding="utf-8", errors="ignore")
-                  t = re.sub(r'(["\'(=])/([A-Za-z0-9])', r'\1/van-an-khang/\2', t)
+                  t = re.sub(r'(["\'(=])/([A-Za-z0-9#])', r'\1/van-an-khang/\2', t)
                   t = re.sub(r'(["\'])/(["\'])', r'\1/van-an-khang/\2', t)
                   t = re.sub(r', /([A-Za-z0-9])', r', /van-an-khang/\1', t)
                   p.write_text(t, encoding="utf-8")
           PY
-          cp -a "$SRC"/. ./
+          echo '@media(max-width:860px){header{background:rgba(255,255,255,.97)}section[style*="padding-top:130px"]{padding-top:176px!important}section,.contact{scroll-margin-top:150px}}' >> _site/assets/css/style.css
           rm -rf extracted
-          printf "_site/\n" >> .git/info/exclude
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          if git diff --cached --quiet; then
-            echo "No extracted changes to commit"
-          else
-            git commit -m "Extract Van An Khang website [skip ci]"
-            git push
-          fi
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
